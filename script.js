@@ -1,0 +1,310 @@
+const menuToggle = document.querySelector(".menu-toggle");
+const siteNav = document.querySelector(".site-nav");
+const bookingDialog = document.querySelector("#booking-dialog");
+const bookingForm = document.querySelector("#booking-form");
+const contactForm = document.querySelector("#contact-form");
+
+const georgianTranslations = {
+  skip: "შიგთავსზე გადასვლა",
+  homeLabel: "ლუკა ბერაძე — მთავარი გვერდი",
+  brand: "კრივი · ფიტნესი",
+  openMenu: "ნავიგაციის გახსნა",
+  closeMenu: "ნავიგაციის დახურვა",
+  navLabel: "მთავარი ნავიგაცია",
+  navHome: "მთავარი",
+  navAbout: "ჩემ შესახებ",
+  navPrograms: "ვარჯიშის პროგრამები",
+  navResults: "შედეგები",
+  navContact: "კონტაქტი",
+  switchLanguage: "ინგლისურ ენაზე გადართვა",
+  langButton: "EN",
+  freeSession: "უფასო საცდელი ვარჯიში <span aria-hidden=\"true\">↗</span>",
+  heroEyebrow: "პროფესიონალი მოკრივე · სერტიფიცირებული მწვრთნელი",
+  heroTitle: "კრივი და ფიტნესი<br><span>პროფესიონალთან.</span>",
+  heroIntro: "დახვეწე ტექნიკა, განავითარე გამძლეობა და მოიპოვე თავდაჯერება — პროფესიონალ მწვრთნელთან ერთად.",
+  specialties: "ვარჯიშის მიმართულებები",
+  stamp: "დისციპლინა<br>მიზეზებზე<br>მეტია",
+  tagPersonal: "ინდივიდუალური ვარჯიში",
+  tagLevels: "დამწყებიდან პროფესიონალამდე",
+  tagFitness: "ფიტნესი და გამძლეობა",
+  bookSession: "ვარჯიშის დაჯავშნა <span aria-hidden=\"true\">↗</span>",
+  watchTraining: "<span class=\"play-icon\" aria-hidden=\"true\">▶</span> ვარჯიშების ნახვა",
+  fiveStars: "შეფასება: ხუთი ვარსკვლავი",
+  clientCount: "(150-ზე მეტი მოსწავლე)",
+  heroAlt: "ბოქსის მწვრთნელი ვარჯიშისთვის ემზადება დარბაზში",
+  imageCaption: "შრომა დარბაზში. გამოცდილება რინგზე.",
+  statsLabel: "მწვრთნელის გამოცდილება და მიღწევები",
+  statCareer: "პროფესიონალური კარიერის წელი",
+  statClients: "მოსწავლე, რომლებმაც მიზანს მიაღწიეს",
+  statCertified: "სერტიფიცირებული",
+  statFederation: "კრივის ფედერაციის სერტიფიკატი",
+  statGeorgia: "საქართველო",
+  statGym: "კერძო დარბაზი · ქუთაისი / თბილისი",
+  programsEyebrow: "შენზე მორგებული პროგრამა",
+  programsTitle: "ვარჯიში, რომელიც <span>შედეგს გაძლევს.</span>",
+  programsIntro: "პირველი დარტყმიდან შეჯიბრამდე — თითოეული ვარჯიში შენს მიზნებს ერგება.",
+  personalLabel: "01 / ინდივიდუალური",
+  personalTitle: "ინდივიდუალური<br>პერსონალური ვარჯიში",
+  personalIntro: "შენზე მორგებული ინდივიდუალური ვარჯიში — შენი გამოცდილების, ტემპისა და მიზნების მიხედვით.",
+  personalItem1: "შენზე მორგებული გეგმა",
+  personalItem2: "ტექნიკა და მუშაობა მაკივებთან",
+  personalItem3: "შენზე მორგებული განრიგი",
+  priceAsk: "ფასის გასაგებად მოგვწერე",
+  personalAria: "ინდივიდუალური ვარჯიშის შესახებ მოგვწერე",
+  enquire: "მოგვწერე <span aria-hidden=\"true\">↗</span>",
+  groupLabel: "02 / ერთად",
+  groupTitle: "მცირე ჯგუფი და<br>ვარჯიში პარტნიორთან",
+  groupIntro: "კარგი განწყობა და პროფესიონალური მწვრთნელობა. ივარჯიშე მეგობართან ან ახალ გუნდთან ერთად.",
+  groupItem1: "2–4 ადამიანი ჯგუფში",
+  groupItem2: "პარტნიორული ვარჯიშები და წრიული დატვირთვა",
+  groupItem3: "ნებისმიერი გამოცდილებისთვის",
+  groupAria: "ჯგუფური ვარჯიშის შესახებ მოგვწერე",
+  onlineLabel: "03 / ონლაინ",
+  onlineTitle: "შერეული და ონლაინ<br>კონდიციური ვარჯიში",
+  onlineIntro: "გააგრძელე ვარჯიში ნებისმიერი ადგილიდან — პერსონალური გეგმითა და მწვრთნელის მუდმივი მხარდაჭერით.",
+  onlineItem1: "ყოველკვირეული სავარჯიშო გეგმა",
+  onlineItem2: "ტექნიკის დისტანციური შეფასება",
+  onlineItem3: "დარბაზში და ონლაინ ვარჯიში",
+  onlineAria: "ონლაინ ვარჯიშის შესახებ მოგვწერე",
+  aboutAlt: "კრივის ხელთათმანები და სავარჯიშო აღჭურვილობა",
+  aboutImageCaption: "შრომა თავად მეტყველებს.",
+  aboutEyebrow: "გაიცანი შენი მწვრთნელი",
+  aboutTitle: "მებრძოლის<br>ხასიათი. <span>შენი მიზნები.</span>",
+  aboutBio1: "მე ლუკა ბერაძე ვარ — პროფესიონალი მოკრივე და სერტიფიცირებული მწვრთნელი. რინგზე გატარებულმა 12 წელმა მასწავლა, რომ წარმატება ყოველდღიურ შრომასა და სწორ ვარჯიშს მოაქვს. მთავარია, დაიწყო, ისწავლო და ყოველდღე წინ წახვიდე.",
+  aboutBio2: "დამწყები ხარ თუ შეჯიბრისთვის ემზადები, შენს მიზნებს მორგებულ გეგმასა და გულწრფელ მწვრთნელობას მიიღებ. ზედმეტი ეგო არა — მხოლოდ კონკრეტული მიზნები და შედეგიანი შრომა.",
+  careerYears: "12 წელზე მეტი პროფესიულ კრივში",
+  certLocation: "კრივის ფედერაციის სერტიფიკატი · ქუთაისი და თბილისი",
+  aboutLink: "გაიცანი შენი მწვრთნელი <span aria-hidden=\"true\">↗</span>",
+  resultsEyebrow: "ყოველი რაუნდით უფრო ძლიერი",
+  resultsTitle: "ნამდვილი შრომა.<br><span>ნამდვილი შედეგი.</span>",
+  resultsIntro: "შენზე მორგებული, თანმიმდევრული ვარჯიში — ზედმეტი დაპირებებისა და სწრაფი გზების გარეშე.",
+  resultAlt1: "ძალოვანი ვარჯიშის აღჭურვილობა დარბაზში",
+  resultLabel1: "01 / წონის კლება",
+  resultTitle1: "დაიკელი წონა.<br>მოიმატე ძალა.",
+  resultIntro1: "შედეგიანი ვარჯიში, თანმიმდევრული ნაბიჯებით.",
+  resultAlt2: "მოსწავლე ინტენსიურ ფიზიკურ ვარჯიშზე",
+  resultLabel2: "02 / გამძლეობა",
+  resultTitle2: "მეტი ენერგია<br>ყოველ რაუნდში.",
+  resultIntro2: "განავითარე გამძლეობა რინგისთვის და ყოველდღიური ცხოვრებისთვის.",
+  resultAlt3: "კრივის ვარჯიში ტომარასთან",
+  resultLabel3: "03 / ტექნიკა",
+  resultTitle3: "ისწავლე<br>სწორი ტექნიკა.",
+  resultIntro3: "დახვეწე საფუძვლები და თითოეული დარტყმა ზუსტი გახადე.",
+  resultsNote: "150-ზე მეტი მოსწავლე ვარჯიშობს საკუთარ მიზნებზე.",
+  contactEyebrow: "შენი პირველი რაუნდი აქ იწყება",
+  contactTitle: "მზად ხარ?<br><span>დავიწყოთ ვარჯიში.</span>",
+  contactIntro: "მომწერე შენი მიზნის შესახებ. ერთად შევარჩევთ ვარჯიშის გეგმას — პირველი შეხვედრა უფასოა.",
+  trainingIn: "ვარჯიშის ადგილმდებარეობა",
+  cityNames: "ქუთაისი და თბილისი, საქართველო",
+  hours: "სამუშაო დრო",
+  hoursValue: "წინასწარი შეთანხმებით · ორშაბათი–შაბათი",
+  whatsappLink: "მოგვწერე WhatsApp-ზე <span aria-hidden=\"true\">↗</span>",
+  formKicker: "მოგვწერე — ყოველგვარი ვალდებულების გარეშე",
+  nameLabel: "შენი სახელი",
+  namePlaceholder: "როგორ მოგმართო?",
+  bookingNamePlaceholder: "შენი სახელი",
+  phoneLabel: "ტელეფონი ან მესენჯერი",
+  phonePlaceholder: "+995 · WhatsApp · Messenger",
+  bookingPhonePlaceholder: "სად დაგიკავშირდე?",
+  contactGoalLabel: "რის გაუმჯობესება გსურს?",
+  contactGoalPlaceholder: "ფიტნესი, ტექნიკა, თავდაჯერება...",
+  submitRequest: "უფასო ვარჯიშის მოთხოვნა <span aria-hidden=\"true\">↗</span>",
+  whatsappNotice: "მოთხოვნის გადასაგზავნად WhatsApp გაიხსნება.",
+  footerNote: "დისციპლინით მიღწეული. შენთვის შექმნილი.",
+  backTop: "ზემოთ დაბრუნება ↑",
+  closeDialog: "ჯავშნის ფორმის დახურვა",
+  dialogEyebrow: "პირველი ვარჯიში საჩუქრად",
+  dialogTitle: "დავიწყოთ<br><span>შენი ვარჯიში.</span>",
+  dialogIntro: "შეავსე მონაცემები და გააგრძელე WhatsApp-ზე მოთხოვნის გასაგზავნად. ლუკა შენთვის მოსახერხებელ დროს შეგითანხმებს.",
+  bookingGoalLabel: "რა არის შენი მიზანი?",
+  goalPlaceholder: "აირჩიე შენთვის სასურველი",
+  goalFitness: "გავხდე უფრო ძლიერი და შევინარჩუნო ფორმა",
+  goalBasics: "ვისწავლო კრივის საფუძვლები",
+  goalTechnique: "დავხვეწო კრივის ტექნიკა",
+  goalCompete: "მოვემზადო შეჯიბრისთვის",
+  goalOther: "სხვა",
+  submitFreeSession: "უფასო ვარჯიშის მოთხოვნა <span aria-hidden=\"true\">↗</span>",
+  whatsappMessage: "გამარჯობა, ლუკა! მსურს უფასო საცდელ ვარჯიშზე ჩაწერა.",
+  whatsappName: "სახელი",
+  whatsappPhone: "ტელეფონი ან მესენჯერი",
+  whatsappGoal: "მიზანი",
+  whatsappFallback: "მოთხოვნა მზადაა. თუ WhatsApp არ გაიხსნა, ",
+  whatsappFallbackLink: "გახსენით WhatsApp მოთხოვნის გასაგზავნად",
+  whatsappFallbackEnd: ".",
+};
+
+const goalTranslations = {
+  en: {
+    fitness: "Get fitter and stronger",
+    fundamentals: "Learn boxing fundamentals",
+    technique: "Improve my boxing technique",
+    compete: "Prepare to compete",
+    other: "Something else",
+  },
+  ka: {
+    fitness: georgianTranslations.goalFitness,
+    fundamentals: georgianTranslations.goalBasics,
+    technique: georgianTranslations.goalTechnique,
+    compete: georgianTranslations.goalCompete,
+    other: georgianTranslations.goalOther,
+  },
+};
+
+let language = "ka";
+try {
+  language = localStorage.getItem("site-language") || "ka";
+} catch (error) {
+  console.warn("Could not read the saved language preference:", error);
+}
+
+function setLanguage(nextLanguage) {
+  language = nextLanguage;
+  document.documentElement.lang = language;
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    if (element.dataset.originalText === undefined) {
+      element.dataset.originalText = element.innerHTML;
+    }
+    element.innerHTML = language === "ka"
+      ? georgianTranslations[element.dataset.i18n]
+      : element.dataset.originalText;
+  });
+
+  document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+    if (element.dataset.originalAria === undefined) {
+      element.dataset.originalAria = element.getAttribute("aria-label");
+    }
+    element.setAttribute(
+      "aria-label",
+      language === "ka"
+        ? georgianTranslations[element.dataset.i18nAria]
+        : element.dataset.originalAria,
+    );
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+    if (element.dataset.originalAlt === undefined) {
+      element.dataset.originalAlt = element.alt;
+    }
+    element.alt = language === "ka"
+      ? georgianTranslations[element.dataset.i18nAlt]
+      : element.dataset.originalAlt;
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    if (element.dataset.originalPlaceholder === undefined) {
+      element.dataset.originalPlaceholder = element.placeholder;
+    }
+    element.placeholder = language === "ka"
+      ? georgianTranslations[element.dataset.i18nPlaceholder]
+      : element.dataset.originalPlaceholder;
+  });
+
+  document.title = language === "ka"
+    ? "Luka Beradze — კრივი და ფიტნესი"
+    : "Luka Beradze — Boxing & Fitness Coach";
+  document.querySelector('meta[name="description"]').content = language === "ka"
+    ? "პროფესიონალური კრივი, ინდივიდუალური ვარჯიში და ფიტნეს-კონდიცირება ლუკა ბერაძესთან, ქუთაისსა და თბილისში."
+    : "Train with Luka Beradze, professional boxer and certified fitness coach in Kutaisi and Tbilisi, Georgia.";
+  document.querySelector("#booking-goal").value = "";
+  document.querySelector(".lang-toggle").textContent = language === "ka" ? "EN" : "ქარ";
+  document.querySelector(".message-link").href =
+    `https://wa.me/?text=${encodeURIComponent(language === "ka"
+      ? georgianTranslations.whatsappMessage
+      : "Hi Luka, I'm interested in a free boxing session.")}`;
+
+  try {
+    localStorage.setItem("site-language", language);
+  } catch (error) {
+    console.warn("Could not save the language preference:", error);
+  }
+}
+
+document.querySelector("#year").textContent = new Date().getFullYear();
+setLanguage(language);
+
+document.querySelector(".lang-toggle").addEventListener("click", () => {
+  setLanguage(language === "ka" ? "en" : "ka");
+});
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!isOpen));
+  menuToggle.setAttribute(
+    "aria-label",
+    language === "ka"
+      ? (isOpen ? georgianTranslations.openMenu : georgianTranslations.closeMenu)
+      : (isOpen ? "Open navigation" : "Close navigation"),
+  );
+  siteNav.classList.toggle("is-open", !isOpen);
+});
+
+siteNav.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute(
+      "aria-label",
+      language === "ka" ? georgianTranslations.openMenu : "Open navigation",
+    );
+    siteNav.classList.remove("is-open");
+  });
+});
+
+document.querySelectorAll("[data-book]").forEach((button) => {
+  button.addEventListener("click", () => {
+    bookingDialog.showModal();
+    bookingDialog.querySelector("#booking-name").focus();
+  });
+});
+
+bookingDialog.querySelector(".dialog-close").addEventListener("click", () => {
+  bookingDialog.close();
+});
+
+bookingDialog.addEventListener("click", (event) => {
+  if (event.target === bookingDialog) bookingDialog.close();
+});
+
+function prepareWhatsAppMessage(form) {
+  const feedback = form.querySelector('[role="status"]');
+  const fields = new FormData(form);
+  const goal = fields.get("goal");
+  const goalLabel = goalTranslations[language][goal] || goal;
+  const message = [
+    language === "ka"
+      ? georgianTranslations.whatsappMessage
+      : "Hi Luka, I'd like to book a free boxing session.",
+    `${language === "ka" ? georgianTranslations.whatsappName : "Name"}: ${fields.get("name")}`,
+    `${language === "ka" ? georgianTranslations.whatsappPhone : "Phone or messenger"}: ${fields.get("phone")}`,
+    `${language === "ka" ? georgianTranslations.whatsappGoal : "Goal"}: ${goalLabel}`,
+  ].join("\n");
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+  const link = document.createElement("a");
+  link.href = whatsappUrl;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = language === "ka"
+    ? georgianTranslations.whatsappFallbackLink
+    : "Open WhatsApp to send your request";
+
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  feedback.replaceChildren(
+    document.createTextNode(
+      language === "ka"
+        ? georgianTranslations.whatsappFallback
+        : "Your request is ready. If WhatsApp didn't open, ",
+    ),
+    link,
+    document.createTextNode(language === "ka" ? georgianTranslations.whatsappFallbackEnd : "."),
+  );
+}
+
+bookingForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  prepareWhatsAppMessage(bookingForm);
+});
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  prepareWhatsAppMessage(contactForm);
+});
