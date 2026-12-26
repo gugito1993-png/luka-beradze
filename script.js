@@ -31,7 +31,7 @@ const georgianTranslations = {
   watchTraining: "<span class=\"play-icon\" aria-hidden=\"true\">▶</span> ვარჯიშების ნახვა",
   fiveStars: "შეფასება: ხუთი ვარსკვლავი",
   clientCount: "(150-ზე მეტი მოსწავლე)",
-  heroAlt: "ბოქსის მწვრთნელი ვარჯიშისთვის ემზადება დარბაზში",
+  heroAlt: "ლუკა ბერაძე — პროფესიონალი მოკრივე მედლებითა და თასით",
   imageCaption: "შრომა დარბაზში. გამოცდილება რინგზე.",
   statsLabel: "მწვრთნელის გამოცდილება და მიღწევები",
   statCareer: "პროფესიონალური კარიერის წელი",
