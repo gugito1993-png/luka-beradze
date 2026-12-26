@@ -141,6 +141,7 @@ h1, h2, h3 { font-family: var(--heading); text-transform: uppercase; }
 
 .contact-section { position: relative; overflow: hidden; border-top: 1px solid #282a2e; background: radial-gradient(ellipse at 12% 75%, rgb(217 30 42 / 9%), transparent 35%), #18191c; }
 .contact-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .78fr); gap: clamp(50px, 10vw, 150px); padding-block: 94px 100px; }
+.contact-copy, .contact-form { min-width: 0; }
 .contact-copy h2 { margin-bottom: 21px; font-size: clamp(62px, 7vw, 90px); }
 .contact-copy > p:not(.eyebrow) { max-width: 370px; color: #aaa9a8; font-size: 12px; line-height: 1.8; }
 .contact-details { display: grid; gap: 15px; margin: 27px 0 19px; }
@@ -179,6 +180,10 @@ input::placeholder, textarea::placeholder { color: #77767a; }
 
 :lang(ka) body { font-family: "Noto Sans Georgian", var(--body); line-height: 1.8; }
 :lang(ka) h1, :lang(ka) h2, :lang(ka) h3 { font-family: "Noto Sans Georgian", var(--heading); letter-spacing: -.055em; }
+:lang(ka) h1, :lang(ka) h2, :lang(ka) h3 { overflow-wrap: anywhere; }
+:lang(ka) .eyebrow > [data-i18n], :lang(ka) .section-lead, :lang(ka) .about-body,
+:lang(ka) .contact-copy > p, :lang(ka) .tag, :lang(ka) .stat > span { overflow-wrap: anywhere; }
+:lang(ka) .contact-details > div > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 :lang(ka) .brand-name { font-family: var(--heading); }
 :lang(ka) .hero h1 { font-size: clamp(52px, 6.1vw, 88px); line-height: 1.06; letter-spacing: -.075em; }
 :lang(ka) .hero h1 span { overflow-wrap: anywhere; }
@@ -284,7 +289,7 @@ input::placeholder, textarea::placeholder { color: #77767a; }
   .result-copy { right: 15px; bottom: 16px; left: 15px; }
   .result-copy h3 { font-size: 28px; }
   .result-copy p { font-size: 9px; }
-  .contact-inner { grid-template-columns: 1fr; gap: 30px; padding-block: 72px; }
+  .contact-inner { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 72px; }
   .contact-copy h2 { font-size: 72px; }
   .contact-form { padding: 21px; }
   .site-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; padding-block: 20px; }
