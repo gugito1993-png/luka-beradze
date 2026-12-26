@@ -12,7 +12,7 @@ GitHub Pages: https://gugito1993-png.github.io/luka-beradze/
 
 ## გამოქვეყნება
 
-`main` ბრენჩზე ცვლილების ატვირთვის შემდეგ GitHub Actions საიტს ავტომატურად აქვეყნებს GitHub Pages-ზე. სამუშაო პროცესი ხელითაც გაეშვება GitHub-ის Actions ჩანართიდან.
+პირველ გამოქვეყნებამდე ერთხელ ჩართე GitHub Pages: რეპოზიტორიის `Settings → Pages → Build and deployment` განყოფილებაში აირჩიე `GitHub Actions` როგორც წყარო. შემდეგ `main` ბრენჩზე თითოეული ატვირთული ცვლილება საიტს ავტომატურად გამოაქვეყნებს. სამუშაო პროცესი ხელითაც გაეშვება GitHub-ის Actions ჩანართიდან.
 
 ## კონტაქტის ფორმა
 
@@ -25,5 +25,5 @@ GitHub Pages: https://gugito1993-png.github.io/luka-beradze/
 A responsive, bilingual Georgian/English personal landing page for a professional boxer and fitness coach.
 
 - Open `index.html` in a browser or any static web server.
-- Push to `main` to deploy automatically with GitHub Actions and GitHub Pages.
+- Before the first deployment, select `GitHub Actions` under repository `Settings → Pages → Build and deployment`. Later pushes to `main` deploy automatically.
 - Booking and contact forms prepare a WhatsApp message for the visitor to review and send; they do not store data or submit to a backend.

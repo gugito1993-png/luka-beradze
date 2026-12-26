@@ -152,7 +152,7 @@ const goalTranslations = {
 
 let language = "ka";
 try {
-  language = localStorage.getItem("site-language") || "ka";
+  language = localStorage.getItem("site-language") === "en" ? "en" : "ka";
 } catch (error) {
   console.warn("Could not read the saved language preference:", error);
 }
@@ -248,6 +248,21 @@ siteNav.querySelectorAll("a").forEach((link) => {
     );
     siteNav.classList.remove("is-open");
   });
+});
+
+const navigationLinks = [...siteNav.querySelectorAll(".nav-link")];
+const sectionObserver = new IntersectionObserver((entries) => {
+  const visibleSection = entries.find((entry) => entry.isIntersecting);
+  if (!visibleSection) return;
+
+  navigationLinks.forEach((link) => {
+    link.classList.toggle("active", link.hash === `#${visibleSection.target.id}`);
+  });
+}, { rootMargin: "-20% 0px -70% 0px" });
+
+navigationLinks.forEach((link) => {
+  const section = document.querySelector(link.hash);
+  if (section) sectionObserver.observe(section);
 });
 
 document.querySelectorAll("[data-book]").forEach((button) => {
