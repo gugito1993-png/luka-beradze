@@ -129,6 +129,11 @@ h1, h2, h3 { font-family: var(--heading); text-transform: uppercase; hyphens: no
 .about-content .button { min-height: 44px; font-size: 13px; }
 
 .results-section { padding-block: 105px 108px; }
+.training-video { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: center; gap: clamp(28px, 6vw, 88px); margin-bottom: 13px; padding: 25px; border: 1px solid #2b2d31; border-top: 2px solid var(--red); background: linear-gradient(160deg, #201a1c, #18191c 45%); }
+.training-video video { width: 100%; height: auto; display: block; border-radius: 3px; background: #111214; }
+.training-copy h3 { margin: 0 0 16px; font-size: clamp(34px, 4.4vw, 58px); line-height: 1; }
+.training-copy h3 span { color: var(--red-text); }
+.training-copy p { max-width: 420px; margin-bottom: 24px; color: #aaa9a8; font-size: 16px; line-height: 1.7; }
 .results-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 13px; }
 .result-card { position: relative; min-height: 305px; overflow: hidden; background: #222326; }
 .result-card-large { min-height: 340px; }
@@ -234,6 +239,7 @@ input::placeholder, textarea::placeholder { color: var(--dim); }
 :lang(ka) .contact-copy h2 { font-size: clamp(52px, 6.2vw, 84px); }
 :lang(ka) .program-card h3 { font-size: clamp(20px, 2.25vw, 33px); }
 :lang(ka) .result-copy h3 { font-size: clamp(25px, 2.6vw, 34px); }
+:lang(ka) .training-copy h3 { font-size: clamp(26px, 3.3vw, 46px); line-height: 1.15; }
 :lang(ka) .price-card h3 { font-size: 24px; line-height: 1.35; }
 :lang(ka) .booking-dialog h2 { font-size: clamp(34px, 11vw, 56px); line-height: 1.12; }
 
@@ -335,6 +341,9 @@ input::placeholder, textarea::placeholder { color: var(--dim); }
   .about-content .eyebrow { margin-bottom: 12px; }
   .about-content h2 { font-size: 64px; }
   .results-section { padding-block: 75px; }
+  .training-video { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-bottom: 9px; padding: 21px; }
+  .training-video video { max-width: 360px; margin-inline: auto; }
+  .training-copy .button { width: 100%; }
   .results-grid { grid-template-columns: 1fr; gap: 9px; }
   .result-card, .result-card-large { min-height: 265px; }
   .result-card-large { grid-column: 1 / -1; min-height: 310px; }
