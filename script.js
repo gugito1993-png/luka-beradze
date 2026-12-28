@@ -1,3 +1,6 @@
+// WhatsApp-ის ნომერი საერთაშორისო ფორმატში, "+"-ისა და გამოტოვებების გარეშე
+const WA_PHONE = "995595069086";
+
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
 const bookingDialog = document.querySelector("#booking-dialog");
@@ -38,8 +41,8 @@ const georgianTranslations = {
   statClients: "მოსწავლე, რომლებმაც მიზანს მიაღწიეს",
   statCertified: "სერტიფიცირებული",
   statFederation: "კრივის ფედერაციის სერტიფიკატი",
-  statGeorgia: "საქართველო",
-  statGym: "კერძო დარბაზი · ქუთაისი / თბილისი",
+  statGeorgia: "Flex Fitness",
+  statGym: "პერსონალური ვარჯიშები · ქუთაისი",
   programsEyebrow: "შენზე მორგებული პროგრამა",
   programsTitle: "ვარჯიში, რომელიც <span>შედეგს გაძლევს.</span>",
   programsIntro: "პირველი დარტყმიდან შეჯიბრამდე — თითოეული ვარჯიში შენს მიზნებს ერგება.",
@@ -73,7 +76,7 @@ const georgianTranslations = {
   aboutBio1: "მე ლუკა ბერაძე ვარ — პროფესიონალი მოკრივე და სერტიფიცირებული მწვრთნელი. რინგზე გატარებულმა 10 წელზე მეტმა მასწავლა, რომ წარმატება ყოველდღიურ შრომასა და სწორ ვარჯიშს მოაქვს. მთავარია, დაიწყო, ისწავლო და ყოველდღე წინ წახვიდე.",
   aboutBio2: "დამწყები ხარ თუ შეჯიბრისთვის ემზადები, შენს მიზნებს მორგებულ გეგმასა და გულწრფელ მწვრთნელობას მიიღებ. ზედმეტი ეგო არა — მხოლოდ კონკრეტული მიზნები და შედეგიანი შრომა.",
   careerYears: "10 წელზე მეტი პროფესიულ კრივში",
-  certLocation: "კრივის ფედერაციის სერტიფიკატი · ქუთაისი და თბილისი",
+  certLocation: "კრივის ფედერაციის სერტიფიკატი · ქუთაისი",
   aboutLink: "გაიცანი შენი მწვრთნელი <span aria-hidden=\"true\">↗</span>",
   resultsEyebrow: "ყოველი რაუნდით უფრო ძლიერი",
   resultsTitle: "ნამდვილი შრომა.<br><span>ნამდვილი შედეგი.</span>",
@@ -95,20 +98,22 @@ const georgianTranslations = {
   contactTitle: "მზად ხარ?<br><span>დავიწყოთ.</span>",
   contactIntro: "მომწერე შენი მიზნის შესახებ. ერთად შევარჩევთ ვარჯიშის გეგმას — პირველი შეხვედრა უფასოა.",
   trainingIn: "ვარჯიშის ადგილმდებარეობა",
-  cityNames: "ქუთაისი და თბილისი, საქართველო",
+  cityNames: "ქუთაისი, საქართველო",
   hours: "სამუშაო დრო",
   hoursValue: "წინასწარი შეთანხმებით · ორშაბათი–შაბათი",
   whatsappLink: "მოგვწერე WhatsApp-ზე <span aria-hidden=\"true\">↗</span>",
-  formKicker: "მოგვწერე — ყოველგვარი ვალდებულების გარეშე",
+  formKicker: "დაჯავშნე პირველი შეხვედრა",
   nameLabel: "შენი სახელი",
-  namePlaceholder: "როგორ მოგმართო?",
+  namePlaceholder: "მაგ: გიორგი",
   bookingNamePlaceholder: "შენი სახელი",
   phoneLabel: "ტელეფონი ან მესენჯერი",
-  phonePlaceholder: "+995 · WhatsApp · Messenger",
+  contactPhoneLabel: "ტელეფონი / WhatsApp",
+  phonePlaceholder: "595 XX XX XX",
   bookingPhonePlaceholder: "სად დაგიკავშირდე?",
-  contactGoalLabel: "რის გაუმჯობესება გსურს?",
-  contactGoalPlaceholder: "ფიტნესი, ტექნიკა, თავდაჯერება...",
-  submitRequest: "უფასო ვარჯიშის მოთხოვნა <span aria-hidden=\"true\">↗</span>",
+  contactGoalLabel: "რას გინდა რომ მიხედო?",
+  contactGoalPlaceholder: "წონის კლება, კუნთის მასა, ტექნიკა, ზურგის გაძლიერება...",
+  submitRequest: "პირველი ვარჯიშის დაჯავშნა <span aria-hidden=\"true\">↗</span>",
+  contactNotice: "გაგზავნისას გაიხსნება WhatsApp მზა ტექსტით.",
   whatsappNotice: "მოთხოვნის გადასაგზავნად WhatsApp გაიხსნება.",
   footerNote: "დისციპლინით მიღწეული. შენთვის შექმნილი.",
   backTop: "ზემოთ დაბრუნება ↑",
@@ -124,13 +129,16 @@ const georgianTranslations = {
   goalCompete: "მოვემზადო შეჯიბრისთვის",
   goalOther: "სხვა",
   submitFreeSession: "უფასო ვარჯიშის მოთხოვნა <span aria-hidden=\"true\">↗</span>",
-  whatsappMessage: "გამარჯობა, ლუკა! მსურს უფასო საცდელ ვარჯიშზე ჩაწერა.",
+  whatsappMessage: "გამარჯობა! Flex Fitness-ის საიტიდან მსურს პირველი ვარჯიშის დაჯავშნა.",
   whatsappName: "სახელი",
-  whatsappPhone: "ტელეფონი ან მესენჯერი",
+  whatsappPhone: "კონტაქტი",
   whatsappGoal: "მიზანი",
   whatsappFallback: "მოთხოვნა მზადაა. თუ WhatsApp არ გაიხსნა, ",
   whatsappFallbackLink: "გახსენით WhatsApp მოთხოვნის გასაგზავნად",
-  whatsappFallbackEnd: ".",
+  whatsappFallbackEnd: ". ",
+  copyText: "ტექსტის კოპირება",
+  copyDone: "დაკოპირდა ✓",
+  copyFailed: "ვერ დაკოპირდა",
 };
 
 const goalTranslations = {
@@ -204,14 +212,10 @@ function setLanguage(nextLanguage) {
     ? "Luka Beradze — კრივი და ფიტნესი"
     : "Luka Beradze — Boxing & Fitness Coach";
   document.querySelector('meta[name="description"]').content = language === "ka"
-    ? "პროფესიონალური კრივი, ინდივიდუალური ვარჯიში და ფიტნეს-კონდიცირება ლუკა ბერაძესთან, ქუთაისსა და თბილისში."
-    : "Train with Luka Beradze, professional boxer and certified fitness coach in Kutaisi and Tbilisi, Georgia.";
+    ? "პროფესიონალური კრივი, ინდივიდუალური ვარჯიში და ფიტნეს-კონდიცირება ლუკა ბერაძესთან, ქუთაისში."
+    : "Train with Luka Beradze, professional boxer and certified fitness coach in Kutaisi, Georgia.";
   document.querySelector("#booking-goal").value = "";
   document.querySelector(".lang-toggle").textContent = language === "ka" ? "EN" : "ქარ";
-  document.querySelector(".message-link").href =
-    `https://wa.me/?text=${encodeURIComponent(language === "ka"
-      ? georgianTranslations.whatsappMessage
-      : "Hi Luka, I'm interested in a free boxing session.")}`;
 
   try {
     localStorage.setItem("site-language", language);
@@ -220,6 +224,7 @@ function setLanguage(nextLanguage) {
   }
 }
 
+document.querySelector(".message-link").href = `https://wa.me/${WA_PHONE}`;
 document.querySelector("#year").textContent = new Date().getFullYear();
 setLanguage(language);
 
@@ -280,6 +285,25 @@ bookingDialog.addEventListener("click", (event) => {
   if (event.target === bookingDialog) bookingDialog.close();
 });
 
+async function copyToClipboard(text, container) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Older and in-app browsers may not allow the Clipboard API.
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.readOnly = true;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    container.append(area);
+    area.select();
+    const copied = document.execCommand("copy");
+    area.remove();
+    return copied;
+  }
+}
+
 function prepareWhatsAppMessage(form) {
   const feedback = form.querySelector('[role="status"]');
   const fields = new FormData(form);
@@ -288,12 +312,12 @@ function prepareWhatsAppMessage(form) {
   const message = [
     language === "ka"
       ? georgianTranslations.whatsappMessage
-      : "Hi Luka, I'd like to book a free boxing session.",
+      : "Hello! I'm writing from the Flex Fitness website. I'd like to book my first training session.",
     `${language === "ka" ? georgianTranslations.whatsappName : "Name"}: ${fields.get("name")}`,
-    `${language === "ka" ? georgianTranslations.whatsappPhone : "Phone or messenger"}: ${fields.get("phone")}`,
+    `${language === "ka" ? georgianTranslations.whatsappPhone : "Contact"}: ${fields.get("phone")}`,
     `${language === "ka" ? georgianTranslations.whatsappGoal : "Goal"}: ${goalLabel}`,
   ].join("\n");
-  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+  const whatsappUrl = `https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(message)}`;
   const link = document.createElement("a");
   link.href = whatsappUrl;
   link.target = "_blank";
@@ -301,6 +325,19 @@ function prepareWhatsAppMessage(form) {
   link.textContent = language === "ka"
     ? georgianTranslations.whatsappFallbackLink
     : "Open WhatsApp to send your request";
+
+  const copyButton = document.createElement("button");
+  copyButton.type = "button";
+  copyButton.className = "text-link";
+  copyButton.textContent = language === "ka" ? georgianTranslations.copyText : "Copy text";
+  copyButton.addEventListener("click", async () => {
+    const copied = await copyToClipboard(message, form);
+    if (language === "ka") {
+      copyButton.textContent = copied ? georgianTranslations.copyDone : georgianTranslations.copyFailed;
+    } else {
+      copyButton.textContent = copied ? "Copied ✓" : "Couldn't copy";
+    }
+  });
 
   window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   feedback.replaceChildren(
@@ -310,7 +347,8 @@ function prepareWhatsAppMessage(form) {
         : "Your request is ready. If WhatsApp didn't open, ",
     ),
     link,
-    document.createTextNode(language === "ka" ? georgianTranslations.whatsappFallbackEnd : "."),
+    document.createTextNode(language === "ka" ? georgianTranslations.whatsappFallbackEnd : ". "),
+    copyButton,
   );
 }
 
