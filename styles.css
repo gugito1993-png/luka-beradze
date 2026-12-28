@@ -115,7 +115,8 @@ h1, h2, h3 { font-family: var(--heading); text-transform: uppercase; hyphens: no
 
 .about-section { min-width: 0; min-height: 540px; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); background: #18191c; }
 .about-image-wrap { position: relative; min-width: 0; min-height: 540px; overflow: hidden; }
-.about-image-wrap img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: 50% 43%; filter: saturate(.72) brightness(.72); }
+/* Slightly taller than its frame, to hide the dark bars at the top and bottom of the photo. */
+.about-image-wrap img { width: 100%; height: 111.5%; position: absolute; top: -1.8%; left: 0; object-fit: cover; object-position: 47.5% 25%; filter: saturate(.9) brightness(.92); }
 .about-image-wrap::after { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(17 18 20 / 78%), transparent 52%), linear-gradient(90deg, transparent 76%, #18191c); content: ""; }
 .about-image-label { position: absolute; z-index: 1; bottom: 30px; left: var(--gutter); color: #c5c3c0; font: 700 12px var(--heading); letter-spacing: .2em; }
 .about-content { min-width: 0; align-self: center; max-width: 650px; padding: 70px clamp(35px, 7vw, 105px) 70px clamp(25px, 3vw, 44px); }
@@ -336,7 +337,7 @@ input::placeholder, textarea::placeholder { color: var(--dim); }
   .program-card > p { max-width: 360px; }
   .check-list { margin-block: 14px 18px; }
   .about-section { grid-template-columns: 1fr; }
-  .about-image-wrap { min-height: 330px; }
+  .about-image-wrap { min-height: 420px; }
   .about-image-wrap::after { background: linear-gradient(0deg, #18191c, transparent 66%); }
   .about-content { padding: 0 var(--gutter) 55px; }
   .about-content .eyebrow { margin-bottom: 12px; }

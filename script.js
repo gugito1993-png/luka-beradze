@@ -91,7 +91,7 @@ const georgianTranslations = {
   priceLocationLabel: "ლოკაცია",
   priceLocation: "Flex Fitness – ქუთაისი, კონსტანტინე გამსახურდიას 37",
   priceNote: "პირველი შეხვედრა / კონსულტაცია - <span>უფასო</span>",
-  aboutAlt: "კრივის ხელთათმანები და სავარჯიშო აღჭურვილობა",
+  aboutAlt: "ლუკა ბერაძე ტრენაჟორზე ვარჯიშობს Flex Fitness-ში",
   aboutImageCaption: "შრომა თავად მეტყველებს.",
   aboutEyebrow: "გაიცანი შენი მწვრთნელი",
   aboutTitle: "მებრძოლის<br>ხასიათი. <span>შენი მიზნები.</span>",
