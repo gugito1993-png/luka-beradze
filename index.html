@@ -20,8 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://images.unsplash.com">
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=7">
-    <script src="script.js?v=6" defer></script>
+    <link rel="stylesheet" href="styles.css?v=8">
+    <script src="script.js?v=7" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -39,9 +39,10 @@
           <a class="nav-link" href="#about" data-i18n="navAbout">About</a>
           <a class="nav-link" href="#programs" data-i18n="navPrograms">Training programs</a>
           <a class="nav-link" href="#results" data-i18n="navResults">Results</a>
+          <a class="nav-link" href="#reviews" data-i18n="navReviews">Reviews</a>
           <a class="nav-link" href="#contact" data-i18n="navContact">Contact</a>
           <button class="lang-toggle" type="button" aria-label="Switch to Georgian" data-i18n-aria="switchLanguage" data-i18n="langButton">ქართული</button>
-          <button class="button button-small nav-cta" type="button" data-book data-i18n="freeSession">Book free session <span aria-hidden="true">↗</span></button>
+          <button class="button button-small nav-cta" type="button" data-book data-i18n="bookSession">Book a session</button>
         </nav>
       </div>
     </header>
@@ -53,13 +54,13 @@
           <h1 id="hero-title" data-i18n="heroTitle">Boxing &amp; fitness<br>with a <span>pro.</span></h1>
           <p class="hero-intro" data-i18n="heroIntro">Train like a champion. Master technique, build real-world endurance, and find the confidence that comes with getting stronger.</p>
           <div class="tag-list" aria-label="Coaching specialties" data-i18n-aria="specialties">
-            <span class="tag"><span aria-hidden="true">01</span> <span data-i18n="tagPersonal">1-on-1 coaching</span></span>
-            <span class="tag"><span aria-hidden="true">02</span> <span data-i18n="tagLevels">Beginner to pro</span></span>
-            <span class="tag"><span aria-hidden="true">03</span> <span data-i18n="tagFitness">Fitness &amp; conditioning</span></span>
+            <span class="tag"><span data-i18n="tagPersonal">1-on-1 coaching</span></span>
+            <span class="tag"><span data-i18n="tagLevels">Beginner to pro</span></span>
+            <span class="tag"><span data-i18n="tagFitness">Fitness &amp; conditioning</span></span>
           </div>
           <div class="hero-actions">
-            <button class="button" type="button" data-book data-i18n="bookSession">Book a session <span aria-hidden="true">↗</span></button>
-            <a class="button button-outline" href="#results" data-i18n="watchTraining"><span class="play-icon" aria-hidden="true">▶</span> Watch training</a>
+            <button class="button" type="button" data-book data-i18n="bookSession">Book a session</button>
+            <a class="button button-outline" href="#prices" data-i18n="seePrices">See prices</a>
           </div>
         </div>
         <div class="hero-visual">
@@ -68,7 +69,6 @@
           <div class="image-caption"><span class="caption-dot"></span> <span data-i18n="imageCaption">Built in the gym. Proven in the ring.</span></div>
           <div class="round-stamp" aria-hidden="true"><span data-i18n="stamp">DISCIPLINE<br>OVER<br>EXCUSES</span><span class="stamp-star">✳</span></div>
         </div>
-        <div class="hero-index" aria-hidden="true"><span>01</span><i></i> 05</div>
       </section>
 
       <section class="stats-strip" aria-label="Coach credentials and statistics" data-i18n-aria="statsLabel">
@@ -85,22 +85,22 @@
           <div><p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="programsEyebrow">Find your way in</span></p><h2 id="programs-title" data-i18n="programsTitle">Training that <span>works.</span></h2></div>
           <p class="section-lead" data-i18n="programsIntro">From your first jab to your next fight, every session is built around your goals.</p>
         </div>
-        <div class="program-grid">
+        <div class="program-grid" id="prices">
           <article class="program-card featured">
-            <div class="card-topline"><span data-i18n="personalLabel">01 / PERSONAL</span><span class="card-icon" aria-hidden="true">↗</span></div>
+            <div class="card-topline"><span data-i18n="personalLabel">PERSONAL</span></div>
             <div class="program-icon" aria-hidden="true">◉</div>
             <h3 data-i18n="personalTitle">1-on-1 personal<br>coaching</h3>
             <p data-i18n="personalIntro">Focused, one-to-one training built around your level, your pace, and the results you want.</p>
             <ul class="check-list"><li data-i18n="personalItem1">Individual training plan</li><li data-i18n="personalItem2">Technique &amp; pad work</li><li data-i18n="personalItem3">Flexible session times</li></ul>
-            <div class="card-bottom"><span class="card-price"><strong data-i18n="personalPrice">150 GEL / month</strong><small data-i18n="personalPriceNote">3 sessions a week</small></span><button class="text-link" type="button" data-book aria-label="Ask about personal coaching" data-i18n-aria="personalAria" data-i18n="enquire">Enquire <span aria-hidden="true">↗</span></button></div>
+            <div class="card-bottom"><span class="card-price"><strong data-i18n="personalPrice">150 GEL / month</strong><small data-i18n="personalPriceNote">3 sessions a week</small></span><button class="text-link" type="button" data-book aria-label="Ask about personal coaching" data-i18n-aria="personalAria" data-i18n="enquire">Enquire</button></div>
           </article>
           <article class="program-card">
-            <div class="card-topline"><span data-i18n="groupLabel">02 / TOGETHER</span><span class="card-icon" aria-hidden="true">↗</span></div>
+            <div class="card-topline"><span data-i18n="groupLabel">TOGETHER</span></div>
             <div class="program-icon" aria-hidden="true">◎</div>
             <h3 data-i18n="groupTitle">Small group /<br>partner training</h3>
             <p data-i18n="groupIntro">Good energy, great coaching. Bring a friend or meet your training crew at the gym.</p>
             <ul class="check-list"><li data-i18n="groupItem1">2–4 people per session</li><li data-i18n="groupItem2">Partner drills &amp; circuits</li><li data-i18n="groupItem3">All experience levels</li></ul>
-            <div class="card-bottom"><span class="card-price"><strong data-i18n="groupPrice">110 GEL / person / month</strong><small data-i18n="groupPriceNote">2–4 people</small></span><button class="text-link" type="button" data-book aria-label="Ask about group coaching" data-i18n-aria="groupAria" data-i18n="enquire">Enquire <span aria-hidden="true">↗</span></button></div>
+            <div class="card-bottom"><span class="card-price"><strong data-i18n="groupPrice">110 GEL / person / month</strong><small data-i18n="groupPriceNote">2–4 people</small></span><button class="text-link" type="button" data-book aria-label="Ask about group coaching" data-i18n-aria="groupAria" data-i18n="enquire">Enquire</button></div>
           </article>
         </div>
         <article class="price-card" id="pricing" aria-labelledby="price-title">
@@ -110,10 +110,10 @@
           </div>
           <div class="price-details">
             <div><small data-i18n="priceScheduleLabel">SCHEDULE</small><strong data-i18n="priceSchedule">Monday–Saturday (closed Sunday), by appointment</strong></div>
-            <div><small data-i18n="priceLocationLabel">LOCATION</small><strong data-i18n="priceLocation">Flex Fitness – 37 Konstantine Gamsakhurdia St, Kutaisi</strong></div>
+            <div><small data-i18n="priceLocationLabel">LOCATION</small><strong data-i18n="priceLocation">Flex Fitness – Konstantine Gamsakhurdia 37, Kutaisi</strong></div>
           </div>
           <div class="price-action">
-            <a class="button" href="#contact-form" data-i18n="submitRequest">Book your first session <span aria-hidden="true">↗</span></a>
+            <a class="button" href="#contact-form" data-i18n="submitRequest">Book your first session</a>
           </div>
         </article>
       </section>
@@ -129,7 +129,7 @@
           <p class="about-body" data-i18n="aboutBio1">I'm Luka Beradze - a professional boxer and certified coach. After more than 10 years in the ring, I've learned that the best training isn't about being the toughest in the room. It's about showing up, learning the craft, and getting a little better every day.</p>
           <p class="about-body" data-i18n="aboutBio2">I bring that experience to every session, whether you're putting on gloves for the first time or getting ready to compete. No egos. Just a clear plan, honest coaching, and work you can be proud of.</p>
           <div class="career-note"><span class="career-mark" aria-hidden="true">✳</span><span><strong data-i18n="careerYears">10+ years in professional boxing</strong><small data-i18n="certLocation">Boxing Federation Certified · Kutaisi, Georgia</small></span></div>
-          <a class="button button-outline" href="#contact" data-i18n="aboutLink">Get to know me <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="#contact" data-i18n="aboutLink">Get to know me</a>
         </div>
       </section>
 
@@ -142,17 +142,17 @@
           <article class="result-card result-card-large">
             <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Strength training equipment in a gym" data-i18n-alt="resultAlt1" loading="lazy">
             <div class="result-overlay"></div>
-            <div class="result-copy"><span class="result-number" data-i18n="resultLabel1">01 / WEIGHT LOSS</span><h3 data-i18n="resultTitle1">Lose weight.<br>Build strength.</h3><p data-i18n="resultIntro1">Sustainable fitness, built one session at a time.</p></div>
+            <div class="result-copy"><span class="result-number" data-i18n="resultLabel1">WEIGHT LOSS</span><h3 data-i18n="resultTitle1">Lose weight.<br>Build strength.</h3><p data-i18n="resultIntro1">Sustainable fitness, built one session at a time.</p></div>
           </article>
           <article class="result-card">
             <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&amp;fit=crop&amp;w=750&amp;q=85" alt="Athlete working through a focused training session" data-i18n-alt="resultAlt2" loading="lazy">
             <div class="result-overlay"></div>
-            <div class="result-copy"><span class="result-number" data-i18n="resultLabel2">02 / CONDITIONING</span><h3 data-i18n="resultTitle2">More gas<br>in the tank.</h3><p data-i18n="resultIntro2">Build stamina for the ring and beyond.</p></div>
+            <div class="result-copy"><span class="result-number" data-i18n="resultLabel2">CONDITIONING</span><h3 data-i18n="resultTitle2">More gas<br>in the tank.</h3><p data-i18n="resultIntro2">Build stamina for the ring and beyond.</p></div>
           </article>
           <article class="result-card">
             <img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&amp;fit=crop&amp;w=750&amp;q=85" alt="Boxing training with punching bags" data-i18n-alt="resultAlt3" loading="lazy">
             <div class="result-overlay"></div>
-            <div class="result-copy"><span class="result-number" data-i18n="resultLabel3">03 / TECHNIQUE</span><h3 data-i18n="resultTitle3">Skill you<br>can feel.</h3><p data-i18n="resultIntro3">Learn the fundamentals and make every punch count.</p></div>
+            <div class="result-copy"><span class="result-number" data-i18n="resultLabel3">TECHNIQUE</span><h3 data-i18n="resultTitle3">Skill you<br>can feel.</h3><p data-i18n="resultIntro3">Learn the fundamentals and make every punch count.</p></div>
           </article>
         </div>
       </section>
@@ -195,13 +195,13 @@
             <h2 id="contact-title" data-i18n="contactTitle">Ready to<br><span>get to work?</span></h2>
             <p data-i18n="contactIntro">Tell me what you're working toward. We'll figure out the right training plan together - starting with a free session.</p>
             <div class="contact-details">
-              <div><span class="detail-icon" aria-hidden="true">⌖</span><span><small data-i18n="trainingIn">TRAINING IN</small><strong data-i18n="cityNames">37 Konstantine Gamsakhurdia St, Kutaisi</strong></span></div>
+              <div><span class="detail-icon" aria-hidden="true">⌖</span><span><small data-i18n="trainingIn">TRAINING IN</small><strong data-i18n="cityNames">Konstantine Gamsakhurdia 37, Kutaisi</strong></span></div>
               <div><span class="detail-icon" aria-hidden="true">◷</span><span><small data-i18n="hours">HOURS</small><strong data-i18n="hoursValue">By appointment · Mon–Sat</strong></span></div>
             </div>
             <div class="contact-links">
-              <a class="message-link" href="https://wa.me/995595069086" target="_blank" rel="noopener noreferrer" data-i18n="whatsappLink">Message on WhatsApp <span aria-hidden="true">↗</span></a>
-              <a class="message-link" href="tel:+995595069086">+995&nbsp;595&nbsp;069&nbsp;086 <span aria-hidden="true">↗</span></a>
-              <a class="message-link" href="https://www.facebook.com/luka.beradze.7355" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+              <a class="message-link" href="https://wa.me/995595069086" target="_blank" rel="noopener noreferrer" data-i18n="whatsappLink">Message on WhatsApp</a>
+              <a class="message-link" href="tel:+995595069086">+995&nbsp;595&nbsp;069&nbsp;086</a>
+              <a class="message-link" href="https://www.facebook.com/luka.beradze.7355" target="_blank" rel="noopener noreferrer">Facebook</a>
             </div>
           </div>
           <form class="contact-form" id="contact-form">
@@ -212,7 +212,7 @@
             <input id="contact-phone" name="phone" autocomplete="tel" placeholder="595 XX XX XX" data-i18n-placeholder="phonePlaceholder" required>
             <label for="contact-goal" data-i18n="contactGoalLabel">What would you like to work on?</label>
             <textarea id="contact-goal" name="goal" rows="3" placeholder="Weight loss, muscle mass, technique, a stronger back..." data-i18n-placeholder="contactGoalPlaceholder" required></textarea>
-            <button class="button form-submit" type="submit" data-i18n="submitRequest">Book your first session <span aria-hidden="true">↗</span></button>
+            <button class="button form-submit" type="submit" data-i18n="submitRequest">Book your first session</button>
             <p class="form-note" id="contact-feedback" role="status" data-i18n="contactNotice">Submitting opens WhatsApp with a ready-made message.</p>
           </form>
         </div>
@@ -224,8 +224,8 @@
         <div class="footer-place">
           <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="mapEyebrow">Find the gym</span></p>
           <h2>Flex Fitness</h2>
-          <address data-i18n="cityNames">37 Konstantine Gamsakhurdia St, Kutaisi</address>
-          <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Flex%20Fitness%2C%20Konstantine%20Gamsakhurdia%2037%2C%20Kutaisi" target="_blank" rel="noopener noreferrer" data-i18n="mapLink">Open in Google Maps <span aria-hidden="true">↗</span></a>
+          <address data-i18n="cityNames">Konstantine Gamsakhurdia 37, Kutaisi</address>
+          <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Flex%20Fitness%2C%20Konstantine%20Gamsakhurdia%2037%2C%20Kutaisi" target="_blank" rel="noopener noreferrer" data-i18n="mapLink">Open in Google Maps</a>
         </div>
         <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1500!2d42.6851526!3d42.2457513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x405c8dee02a37d2b%3A0x366141d636ae321!2sflex%20fitness!5e0!3m2!1ska!2sge" title="Google Maps" aria-label="Map showing the gym's location" data-i18n-aria="mapLabel" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
@@ -234,16 +234,23 @@
           <span class="brand-mark" aria-hidden="true">LB</span>
           <span class="brand-name">LUKA <span>BERADZE</span><small>BOXING · FITNESS</small></span>
         </a>
-        <p>
-          <span data-i18n="footerNote">Built on discipline. Made for you.</span><br>
-          <a href="tel:+995595069086">+995&nbsp;595&nbsp;069&nbsp;086</a> ·
-          <a href="https://api.whatsapp.com/send?phone=995595069086" target="_blank" rel="noopener noreferrer">WhatsApp</a> ·
-          <a href="https://www.facebook.com/luka.beradze.7355" target="_blank" rel="noopener noreferrer">Facebook</a>
-        </p>
+        <div class="footer-contact">
+          <span data-i18n="footerNote">Built on discipline. Made for you.</span>
+          <div class="footer-links">
+            <a href="tel:+995595069086">+995&nbsp;595&nbsp;069&nbsp;086</a>
+            <a href="https://api.whatsapp.com/send?phone=995595069086" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://www.facebook.com/luka.beradze.7355" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+        </div>
         <a href="#home" class="back-top" data-i18n="backTop">Back to top ↑</a>
         <span class="copyright">© <span id="year"></span> Luka Beradze</span>
       </div>
     </footer>
+
+    <nav class="mobile-bar" aria-label="Quick contact" data-i18n-aria="quickContact">
+      <a class="button button-outline" href="tel:+995595069086" data-i18n="callNow">Call</a>
+      <a class="button" href="https://wa.me/995595069086" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </nav>
 
     <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="dialog-title">
       <div class="dialog-inner">
@@ -265,7 +272,7 @@
             <option value="compete" data-i18n="goalCompete">Prepare to compete</option>
             <option value="other" data-i18n="goalOther">Something else</option>
           </select>
-          <button class="button form-submit" type="submit" data-i18n="submitFreeSession">Request free session <span aria-hidden="true">↗</span></button>
+          <button class="button form-submit" type="submit" data-i18n="submitFreeSession">Request free session</button>
           <p class="form-note" id="booking-feedback" role="status" data-i18n="whatsappNotice">Opens WhatsApp so you can review and send your request.</p>
         </form>
       </div>
