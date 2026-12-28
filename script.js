@@ -43,18 +43,20 @@ const georgianTranslations = {
   navContact: "კონტაქტი",
   switchLanguage: "ინგლისურ ენაზე გადართვა",
   langButton: "EN",
-  heroEyebrow: "პროფესიონალი მოკრივე · სერტიფიცირებული მწვრთნელი",
-  heroTitle: "კრივი და ფიტნესი<br><span>პროფესიონალთან.</span>",
-  heroIntro: "დახვეწე ტექნიკა, განავითარე გამძლეობა და მოიპოვე თავდაჯერება - პროფესიონალ მწვრთნელთან ერთად.",
-  specialties: "ვარჯიშის მიმართულებები",
+  heroEyebrow: "ლუკა ბერაძე · ქუთაისი",
+  heroTitle: "ისწავლე კრივი. <span>გახდი უფრო ძლიერი.</span>",
+  heroLead: "პროფესიონალური კრივი და ფიტნესი ყველა დონისთვის.",
+  heroIntro: "ლუკა ბერაძე - პროფესიონალი მოკრივე და სერტიფიცირებული მწვრთნელი. ინდივიდუალური და ჯგუფური ვარჯიშები შენი მიზნებისა და შესაძლებლობების მიხედვით.",
+  heroBook: "დაჯავშნე პირველი ვარჯიში",
+  heroPackages: "ნახე სავარჯიშო პაკეტები",
+  specialties: "ვისთვის არის ვარჯიში",
   stamp: "დისციპლინა<br>მიზეზებზე<br>მეტია",
-  tagPersonal: "ინდივიდუალური ვარჯიში",
-  tagLevels: "დამწყებიდან პროფესიონალამდე",
-  tagFitness: "ფიტნესი და გამძლეობა",
+  tagBeginners: "დამწყებთათვის",
+  tagAthletes: "გამოცდილი სპორტსმენებისთვის",
+  tagFitness: "კრივი და ფიტნესი",
   bookSession: "დაჯავშნე ვარჯიში",
   seePrices: "ფასების ნახვა",
   heroAlt: "ლუკა ბერაძე - პროფესიონალი მოკრივე მედლებითა და თასით",
-  imageCaption: "შრომა დარბაზში. გამოცდილება რინგზე.",
   statsLabel: "მწვრთნელის გამოცდილება და მიღწევები",
   statCareer: "პროფესიონალური კარიერის წელი",
   statIndividual: "ინდივიდუალური",
@@ -314,6 +316,21 @@ document.querySelectorAll("[data-book]").forEach((button) => {
   button.addEventListener("click", () => {
     bookingDialog.showModal();
     bookingDialog.querySelector("#booking-name").focus();
+  });
+});
+
+// Reviews can load while the page scrolls past them and push the form down,
+// so line the form up again once the scroll ends.
+document.querySelectorAll('a[href="#contact-form"]').forEach((link) => {
+  link.addEventListener("click", () => {
+    const stop = new AbortController();
+    const options = { passive: true, signal: stop.signal };
+    window.addEventListener("scrollend", () => contactForm.scrollIntoView(), options);
+    // Never fight the visitor: stop as soon as they scroll, tap or type.
+    ["wheel", "pointerdown", "keydown"].forEach((type) => {
+      window.addEventListener(type, () => stop.abort(), options);
+    });
+    setTimeout(() => stop.abort(), 3000);
   });
 });
 
