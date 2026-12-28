@@ -259,7 +259,7 @@ function setLanguage(nextLanguage) {
   }
 }
 
-document.querySelectorAll('.message-link, .site-footer a[href*="whatsapp.com"]').forEach((link) => {
+document.querySelectorAll('.message-link[href*="wa.me"], .site-footer a[href*="whatsapp.com"]').forEach((link) => {
   link.href = `${WA_SEND_URL}?phone=${WA_PHONE}`;
 });
 document.querySelector("#year").textContent = new Date().getFullYear();
