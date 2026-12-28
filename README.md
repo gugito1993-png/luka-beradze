@@ -1,4 +1,4 @@
-# ლუკა ბერაძე — კრივი და ფიტნესი
+# ლუკა ბერაძე - კრივი და ფიტნესი
 
 პროფესიონალი მოკრივისა და სერტიფიცირებული მწვრთნელის პერსონალური ვებგვერდი. საიტი მობილურზე მორგებული, ქართულ და ინგლისურ ენებზე ხელმისაწვდომი სტატიკური გვერდია.
 
@@ -20,7 +20,7 @@ GitHub Pages: https://gugito1993-png.github.io/luka-beradze/
 
 ---
 
-# Luka Beradze — Boxing & Fitness
+# Luka Beradze - Boxing & Fitness
 
 A responsive, bilingual Georgian/English personal landing page for a professional boxer and fitness coach.
 

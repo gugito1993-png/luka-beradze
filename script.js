@@ -14,10 +14,23 @@ const siteNav = document.querySelector(".site-nav");
 const bookingDialog = document.querySelector("#booking-dialog");
 const bookingForm = document.querySelector("#booking-form");
 const contactForm = document.querySelector("#contact-form");
+const reviewForm = document.querySelector("#review-form");
+const reviewFeedback = document.querySelector("#review-feedback");
+
+// These values are public by design. Access is controlled by firestore.rules.
+const FIREBASE_CDN = "https://www.gstatic.com/firebasejs/13.5.1";
+const firebaseConfig = {
+  apiKey: "AIzaSyBJ4zu_Rex0LQCsjWlU_9OvpoR2fxkzXuY",
+  authDomain: "flex-fitness-reviews-2f0f1.firebaseapp.com",
+  projectId: "flex-fitness-reviews-2f0f1",
+  storageBucket: "flex-fitness-reviews-2f0f1.firebasestorage.app",
+  messagingSenderId: "874976672235",
+  appId: "1:874976672235:web:2afd9ac46ffb2e6d5081ae",
+};
 
 const georgianTranslations = {
   skip: "შიგთავსზე გადასვლა",
-  homeLabel: "ლუკა ბერაძე — მთავარი გვერდი",
+  homeLabel: "ლუკა ბერაძე - მთავარი გვერდი",
   brand: "კრივი · ფიტნესი",
   openMenu: "ნავიგაციის გახსნა",
   closeMenu: "ნავიგაციის დახურვა",
@@ -32,7 +45,7 @@ const georgianTranslations = {
   freeSession: "უფასო საცდელი ვარჯიში <span aria-hidden=\"true\">↗</span>",
   heroEyebrow: "პროფესიონალი მოკრივე · სერტიფიცირებული მწვრთნელი",
   heroTitle: "კრივი და ფიტნესი<br><span>პროფესიონალთან.</span>",
-  heroIntro: "დახვეწე ტექნიკა, განავითარე გამძლეობა და მოიპოვე თავდაჯერება — პროფესიონალ მწვრთნელთან ერთად.",
+  heroIntro: "დახვეწე ტექნიკა, განავითარე გამძლეობა და მოიპოვე თავდაჯერება - პროფესიონალ მწვრთნელთან ერთად.",
   specialties: "ვარჯიშის მიმართულებები",
   stamp: "დისციპლინა<br>მიზეზებზე<br>მეტია",
   tagPersonal: "ინდივიდუალური ვარჯიში",
@@ -40,55 +53,63 @@ const georgianTranslations = {
   tagFitness: "ფიტნესი და გამძლეობა",
   bookSession: "ვარჯიშის დაჯავშნა <span aria-hidden=\"true\">↗</span>",
   watchTraining: "<span class=\"play-icon\" aria-hidden=\"true\">▶</span> ვარჯიშების ნახვა",
-  fiveStars: "შეფასება: ხუთი ვარსკვლავი",
-  clientCount: "(150-ზე მეტი მოსწავლე)",
-  heroAlt: "ლუკა ბერაძე — პროფესიონალი მოკრივე მედლებითა და თასით",
+  heroAlt: "ლუკა ბერაძე - პროფესიონალი მოკრივე მედლებითა და თასით",
   imageCaption: "შრომა დარბაზში. გამოცდილება რინგზე.",
   statsLabel: "მწვრთნელის გამოცდილება და მიღწევები",
   statCareer: "პროფესიონალური კარიერის წელი",
-  statClients: "მოსწავლე, რომლებმაც მიზანს მიაღწიეს",
+  statIndividual: "ინდივიდუალური",
+  statProgram: "შენს მიზნებზე მორგებული პროგრამა",
   statCertified: "სერტიფიცირებული",
   statFederation: "კრივის ფედერაციის სერტიფიკატი",
   statGeorgia: "Flex Fitness",
   statGym: "პერსონალური ვარჯიშები · ქუთაისი",
   programsEyebrow: "შენზე მორგებული პროგრამა",
   programsTitle: "ვარჯიში, რომელიც <span>შედეგს გაძლევს.</span>",
-  programsIntro: "პირველი დარტყმიდან შეჯიბრამდე — თითოეული ვარჯიში შენს მიზნებს ერგება.",
+  programsIntro: "პირველი დარტყმიდან შეჯიბრამდე - თითოეული ვარჯიში შენს მიზნებს ერგება.",
   personalLabel: "01 / ინდივიდუალური",
   personalTitle: "ინდივიდუალური<br>პერსონალური ვარჯიში",
-  personalIntro: "შენზე მორგებული ინდივიდუალური ვარჯიში — შენი გამოცდილების, ტემპისა და მიზნების მიხედვით.",
+  personalIntro: "შენზე მორგებული ინდივიდუალური ვარჯიში - შენი გამოცდილების, ტემპისა და მიზნების მიხედვით.",
   personalItem1: "შენზე მორგებული გეგმა",
   personalItem2: "ტექნიკა და მუშაობა მაკივებთან",
   personalItem3: "შენზე მორგებული განრიგი",
   priceAsk: "ფასის გასაგებად მოგვწერე",
+  personalPrice: "150 ლარი / თვეში",
   personalAria: "ინდივიდუალური ვარჯიშის შესახებ მოგვწერე",
   enquire: "მოგვწერე <span aria-hidden=\"true\">↗</span>",
   groupLabel: "02 / ერთად",
   groupTitle: "მცირე ჯგუფი და<br>ვარჯიში პარტნიორთან",
   groupIntro: "კარგი განწყობა და პროფესიონალური მწვრთნელობა. ივარჯიშე მეგობართან ან ახალ გუნდთან ერთად.",
-  groupItem1: "2–4 ადამიანი ჯგუფში",
+  groupItem1: "2-4 ადამიანი ჯგუფში",
   groupItem2: "პარტნიორული ვარჯიშები და წრიული დატვირთვა",
   groupItem3: "ნებისმიერი გამოცდილებისთვის",
   groupAria: "ჯგუფური ვარჯიშის შესახებ მოგვწერე",
   onlineLabel: "03 / ონლაინ",
   onlineTitle: "შერეული და ონლაინ<br>კონდიციური ვარჯიში",
-  onlineIntro: "გააგრძელე ვარჯიში ნებისმიერი ადგილიდან — პერსონალური გეგმითა და მწვრთნელის მუდმივი მხარდაჭერით.",
+  onlineIntro: "გააგრძელე ვარჯიში ნებისმიერი ადგილიდან - პერსონალური გეგმითა და მწვრთნელის მუდმივი მხარდაჭერით.",
   onlineItem1: "ყოველკვირეული სავარჯიშო გეგმა",
   onlineItem2: "ტექნიკის დისტანციური შეფასება",
   onlineItem3: "დარბაზში და ონლაინ ვარჯიში",
   onlineAria: "ონლაინ ვარჯიშის შესახებ მოგვწერე",
+  priceEyebrow: "ფასი და პირობები",
+  priceValue: "150 ლარი <span>თვეში · 1 ადამიანი</span>",
+  priceTerms: "კვირაში 3 დღე - პერსონალური ვარჯიშები",
+  priceScheduleLabel: "გრაფიკი",
+  priceSchedule: "ორშაბათი - შაბათი (კვირის გარდა), წინასწარი შეთანხმებით",
+  priceLocationLabel: "ლოკაცია",
+  priceLocation: "Flex Fitness - ქუთაისი",
+  priceNote: "პირველი შეხვედრა / კონსულტაცია - უფასო.",
   aboutAlt: "კრივის ხელთათმანები და სავარჯიშო აღჭურვილობა",
   aboutImageCaption: "შრომა თავად მეტყველებს.",
   aboutEyebrow: "გაიცანი შენი მწვრთნელი",
   aboutTitle: "მებრძოლის<br>ხასიათი. <span>შენი მიზნები.</span>",
-  aboutBio1: "მე ლუკა ბერაძე ვარ — პროფესიონალი მოკრივე და სერტიფიცირებული მწვრთნელი. რინგზე გატარებულმა 10 წელზე მეტმა მასწავლა, რომ წარმატება ყოველდღიურ შრომასა და სწორ ვარჯიშს მოაქვს. მთავარია, დაიწყო, ისწავლო და ყოველდღე წინ წახვიდე.",
-  aboutBio2: "დამწყები ხარ თუ შეჯიბრისთვის ემზადები, შენს მიზნებს მორგებულ გეგმასა და გულწრფელ მწვრთნელობას მიიღებ. ზედმეტი ეგო არა — მხოლოდ კონკრეტული მიზნები და შედეგიანი შრომა.",
+  aboutBio1: "მე ლუკა ბერაძე ვარ - პროფესიონალი მოკრივე და სერტიფიცირებული მწვრთნელი. რინგზე გატარებულმა 10 წელზე მეტმა მასწავლა, რომ წარმატება ყოველდღიურ შრომასა და სწორ ვარჯიშს მოაქვს. მთავარია, დაიწყო, ისწავლო და ყოველდღე წინ წახვიდე.",
+  aboutBio2: "დამწყები ხარ თუ შეჯიბრისთვის ემზადები, შენს მიზნებს მორგებულ გეგმასა და გულწრფელ მწვრთნელობას მიიღებ. ზედმეტი ეგო არა - მხოლოდ კონკრეტული მიზნები და შედეგიანი შრომა.",
   careerYears: "10 წელზე მეტი პროფესიულ კრივში",
   certLocation: "კრივის ფედერაციის სერტიფიკატი · ქუთაისი",
   aboutLink: "გაიცანი შენი მწვრთნელი <span aria-hidden=\"true\">↗</span>",
   resultsEyebrow: "ყოველი რაუნდით უფრო ძლიერი",
   resultsTitle: "ნამდვილი შრომა.<br><span>ნამდვილი შედეგი.</span>",
-  resultsIntro: "შენზე მორგებული, თანმიმდევრული ვარჯიში — ზედმეტი დაპირებებისა და სწრაფი გზების გარეშე.",
+  resultsIntro: "შენზე მორგებული, თანმიმდევრული ვარჯიში - ზედმეტი დაპირებებისა და სწრაფი გზების გარეშე.",
   resultAlt1: "ძალოვანი ვარჯიშის აღჭურვილობა დარბაზში",
   resultLabel1: "01 / წონის კლება",
   resultTitle1: "დაიკელი წონა.<br>მოიმატე ძალა.",
@@ -101,14 +122,24 @@ const georgianTranslations = {
   resultLabel3: "03 / ტექნიკა",
   resultTitle3: "ისწავლე<br>სწორი ტექნიკა.",
   resultIntro3: "დახვეწე საფუძვლები და თითოეული დარტყმა ზუსტი გახადე.",
-  resultsNote: "150-ზე მეტი მოსწავლე ვარჯიშობს საკუთარ მიზნებზე.",
+  reviewsEyebrow: "გაგვიზიარე გამოცდილება",
+  reviewsTitle: "შეფასებები",
+  reviewRatingLabel: "შენი შეფასება",
+  reviewTextLabel: "შეფასების ტექსტი",
+  reviewTextPlaceholder: "როგორ ჩაიარა ვარჯიშმა?",
+  reviewSubmit: "შეფასების დამატება",
+  reviewsEmpty: "ჯერჯერობით შეფასებები არ არის. იყავი პირველი, ვინც გაგვიზიარებს გამოცდილებას!",
+  reviewsError: "შეფასებები ვერ ჩაიტვირთა. სცადე მოგვიანებით.",
+  reviewSending: "იგზავნება...",
+  reviewSent: "გმადლობთ! შეფასება საიტზე დადასტურების შემდეგ გამოჩნდება.",
+  reviewFailed: "შეფასება ვერ გაიგზავნა. შეამოწმე ინტერნეტი და სცადე თავიდან.",
   contactEyebrow: "დავიწყოთ ვარჯიში",
   contactTitle: "მზად ხარ?<br><span>დავიწყოთ.</span>",
-  contactIntro: "მომწერე შენი მიზნის შესახებ. ერთად შევარჩევთ ვარჯიშის გეგმას — პირველი შეხვედრა უფასოა.",
+  contactIntro: "მომწერე შენი მიზნის შესახებ. ერთად შევარჩევთ ვარჯიშის გეგმას - პირველი შეხვედრა უფასოა.",
   trainingIn: "ვარჯიშის ადგილმდებარეობა",
   cityNames: "ქუთაისი, საქართველო",
   hours: "სამუშაო დრო",
-  hoursValue: "წინასწარი შეთანხმებით · ორშაბათი–შაბათი",
+  hoursValue: "წინასწარი შეთანხმებით · ორშაბათი-შაბათი",
   whatsappLink: "მოგვწერე WhatsApp-ზე <span aria-hidden=\"true\">↗</span>",
   formKicker: "დაჯავშნე პირველი შეხვედრა",
   nameLabel: "შენი სახელი",
@@ -217,8 +248,8 @@ function setLanguage(nextLanguage) {
   });
 
   document.title = language === "ka"
-    ? "Luka Beradze — კრივი და ფიტნესი"
-    : "Luka Beradze — Boxing & Fitness Coach";
+    ? "Luka Beradze - კრივი და ფიტნესი"
+    : "Luka Beradze - Boxing & Fitness Coach";
   document.querySelector('meta[name="description"]').content = language === "ka"
     ? "პროფესიონალური კრივი, ინდივიდუალური ვარჯიში და ფიტნეს-კონდიცირება ლუკა ბერაძესთან, ქუთაისში."
     : "Train with Luka Beradze, professional boxer and certified fitness coach in Kutaisi, Georgia.";
@@ -240,6 +271,7 @@ setLanguage(language);
 
 document.querySelector(".lang-toggle").addEventListener("click", () => {
   setLanguage(language === "ka" ? "en" : "ka");
+  reviewFeedback.textContent = "";
 });
 
 menuToggle.addEventListener("click", () => {
@@ -371,4 +403,120 @@ bookingForm.addEventListener("submit", (event) => {
 contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
   prepareWhatsAppMessage(contactForm);
+});
+
+let reviewStore;
+
+// Firebase is only downloaded when the reviews section is needed.
+function getReviewStore() {
+  reviewStore ??= Promise.all([
+    import(`${FIREBASE_CDN}/firebase-app.js`),
+    import(`${FIREBASE_CDN}/firebase-firestore-lite.js`),
+  ]).then(([{ initializeApp }, firestore]) => {
+    const database = firestore.getFirestore(initializeApp(firebaseConfig));
+    return { firestore, reviews: firestore.collection(database, "reviews") };
+  }).catch((error) => {
+    reviewStore = undefined;
+    throw error;
+  });
+  return reviewStore;
+}
+
+function formatReviewDate(date) {
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  return `${day}.${month}.${date.getFullYear()}`;
+}
+
+// Visitor text is only ever set through textContent, never as HTML.
+function createReviewCard(review) {
+  const card = document.createElement("article");
+  card.className = "review-card";
+
+  const head = document.createElement("div");
+  head.className = "review-head";
+  const name = document.createElement("strong");
+  name.textContent = review.name;
+  const date = document.createElement("time");
+  date.dateTime = review.date.toISOString();
+  date.textContent = formatReviewDate(review.date);
+  head.append(name, date);
+
+  const stars = document.createElement("div");
+  stars.className = "review-stars";
+  stars.setAttribute("role", "img");
+  stars.setAttribute("aria-label", `${review.rating}/5`);
+  const emptyStars = document.createElement("span");
+  emptyStars.textContent = "★".repeat(5 - review.rating);
+  stars.append("★".repeat(review.rating), emptyStars);
+
+  const text = document.createElement("p");
+  text.className = "review-text";
+  text.textContent = review.text;
+
+  card.append(head, stars, text);
+  return card;
+}
+
+async function showReviews() {
+  const empty = document.querySelector("#reviews-empty");
+  const failed = document.querySelector("#reviews-error");
+  try {
+    const { firestore, reviews } = await getReviewStore();
+    const snapshot = await firestore.getDocs(
+      firestore.query(reviews, firestore.where("approved", "==", true)),
+    );
+    const approved = snapshot.docs
+      .map((entry) => entry.data())
+      .map((review) => ({ ...review, date: review.createdAt.toDate() }))
+      .sort((first, second) => second.date - first.date);
+    document.querySelector("#reviews-list").replaceChildren(...approved.map(createReviewCard));
+    empty.hidden = approved.length > 0;
+    failed.hidden = true;
+  } catch (error) {
+    console.warn("Could not load the reviews:", error);
+    empty.hidden = true;
+    failed.hidden = false;
+  }
+}
+
+const reviewsObserver = new IntersectionObserver((entries) => {
+  if (!entries.some((entry) => entry.isIntersecting)) return;
+  reviewsObserver.disconnect();
+  showReviews();
+}, { rootMargin: "600px 0px" });
+reviewsObserver.observe(document.querySelector("#reviews"));
+
+reviewForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const { name, text } = reviewForm.elements;
+  // "required" accepts spaces only, so trim and check again.
+  name.value = name.value.trim();
+  text.value = text.value.trim();
+  if (!reviewForm.reportValidity()) return;
+
+  const submitButton = reviewForm.querySelector('[type="submit"]');
+  submitButton.disabled = true;
+  reviewFeedback.textContent = language === "ka" ? georgianTranslations.reviewSending : "Sending...";
+  try {
+    const review = {
+      name: name.value,
+      rating: Number(new FormData(reviewForm).get("rating")),
+      text: text.value,
+      approved: false,
+    };
+    const { firestore, reviews } = await getReviewStore();
+    await firestore.addDoc(reviews, { ...review, createdAt: firestore.serverTimestamp() });
+    reviewForm.reset();
+    reviewFeedback.textContent = language === "ka"
+      ? georgianTranslations.reviewSent
+      : "Thank you! Your review will appear once it's approved.";
+  } catch (error) {
+    console.warn("Could not send the review:", error);
+    reviewFeedback.textContent = language === "ka"
+      ? georgianTranslations.reviewFailed
+      : "Your review couldn't be sent. Check your connection and try again.";
+  } finally {
+    submitButton.disabled = false;
+  }
 });
