@@ -1,6 +1,14 @@
 // WhatsApp-ის ნომერი საერთაშორისო ფორმატში, "+"-ისა და გამოტოვებების გარეშე
 const WA_PHONE = "995595069086";
 
+// The WhatsApp desktop app can drop the phone number from links and show a
+// contact picker instead, so computers go straight to WhatsApp Web.
+const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+  || (navigator.userAgent.includes("Macintosh") && navigator.maxTouchPoints > 1);
+const WA_SEND_URL = isMobileDevice
+  ? "https://api.whatsapp.com/send"
+  : "https://web.whatsapp.com/send";
+
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
 const bookingDialog = document.querySelector("#booking-dialog");
@@ -224,7 +232,9 @@ function setLanguage(nextLanguage) {
   }
 }
 
-document.querySelector(".message-link").href = `https://wa.me/${WA_PHONE}`;
+document.querySelectorAll('.message-link, .site-footer a[href*="whatsapp.com"]').forEach((link) => {
+  link.href = `${WA_SEND_URL}?phone=${WA_PHONE}`;
+});
 document.querySelector("#year").textContent = new Date().getFullYear();
 setLanguage(language);
 
@@ -317,9 +327,10 @@ function prepareWhatsAppMessage(form) {
     `${language === "ka" ? georgianTranslations.whatsappPhone : "Contact"}: ${fields.get("phone")}`,
     `${language === "ka" ? georgianTranslations.whatsappGoal : "Goal"}: ${goalLabel}`,
   ].join("\n");
-  const whatsappUrl = `https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(message)}`;
+  const query = `?phone=${WA_PHONE}&text=${encodeURIComponent(message)}`;
+  const whatsappUrl = `${WA_SEND_URL}${query}`;
   const link = document.createElement("a");
-  link.href = whatsappUrl;
+  link.href = `https://api.whatsapp.com/send${query}`;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   link.textContent = language === "ka"
