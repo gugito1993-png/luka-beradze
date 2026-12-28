@@ -20,8 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://images.unsplash.com">
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=4">
-    <script src="script.js?v=3" defer></script>
+    <link rel="stylesheet" href="styles.css?v=5">
+    <script src="script.js?v=4" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -92,30 +92,21 @@
             <h3 data-i18n="personalTitle">1-on-1 personal<br>coaching</h3>
             <p data-i18n="personalIntro">Focused, one-to-one training built around your level, your pace, and the results you want.</p>
             <ul class="check-list"><li data-i18n="personalItem1">Individual training plan</li><li data-i18n="personalItem2">Technique &amp; pad work</li><li data-i18n="personalItem3">Flexible session times</li></ul>
-            <div class="card-bottom"><span data-i18n="personalPrice">150 GEL / month</span><button class="text-link" type="button" data-book aria-label="Ask about personal coaching" data-i18n-aria="personalAria" data-i18n="enquire">Enquire <span aria-hidden="true">↗</span></button></div>
+            <div class="card-bottom"><span class="card-price"><strong data-i18n="personalPrice">150 GEL / month</strong><small data-i18n="personalPriceNote">3 sessions a week</small></span><button class="text-link" type="button" data-book aria-label="Ask about personal coaching" data-i18n-aria="personalAria" data-i18n="enquire">Enquire <span aria-hidden="true">↗</span></button></div>
           </article>
           <article class="program-card">
             <div class="card-topline"><span data-i18n="groupLabel">02 / TOGETHER</span><span class="card-icon" aria-hidden="true">↗</span></div>
             <div class="program-icon" aria-hidden="true">◎</div>
-            <h3 data-i18n="groupTitle">Small group &amp;<br>partner sessions</h3>
+            <h3 data-i18n="groupTitle">Small group /<br>partner training</h3>
             <p data-i18n="groupIntro">Good energy, great coaching. Bring a friend or meet your training crew at the gym.</p>
             <ul class="check-list"><li data-i18n="groupItem1">2-4 people per session</li><li data-i18n="groupItem2">Partner drills &amp; circuits</li><li data-i18n="groupItem3">All experience levels</li></ul>
-            <div class="card-bottom"><span data-i18n="priceAsk">Ask about pricing</span><button class="text-link" type="button" data-book aria-label="Ask about group coaching" data-i18n-aria="groupAria" data-i18n="enquire">Enquire <span aria-hidden="true">↗</span></button></div>
-          </article>
-          <article class="program-card">
-            <div class="card-topline"><span data-i18n="onlineLabel">03 / ANYWHERE</span><span class="card-icon" aria-hidden="true">↗</span></div>
-            <div class="program-icon" aria-hidden="true">⌁</div>
-            <h3 data-i18n="onlineTitle">Hybrid &amp; online<br>conditioning</h3>
-            <p data-i18n="onlineIntro">Keep momentum wherever you are with expert programming and regular coach check-ins.</p>
-            <ul class="check-list"><li data-i18n="onlineItem1">Custom weekly workouts</li><li data-i18n="onlineItem2">Remote technique feedback</li><li data-i18n="onlineItem3">In-person + online options</li></ul>
-            <div class="card-bottom"><span data-i18n="priceAsk">Ask about pricing</span><button class="text-link" type="button" aria-label="Ask about online coaching" data-i18n-aria="onlineAria" data-book data-i18n="enquire">Enquire <span aria-hidden="true">↗</span></button></div>
+            <div class="card-bottom"><span class="card-price"><strong data-i18n="groupPrice">110 GEL / person / month</strong><small data-i18n="groupPriceNote">2-4 people</small></span><button class="text-link" type="button" data-book aria-label="Ask about group coaching" data-i18n-aria="groupAria" data-i18n="enquire">Enquire <span aria-hidden="true">↗</span></button></div>
           </article>
         </div>
         <article class="price-card" id="pricing" aria-labelledby="price-title">
           <div class="price-main">
-            <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="priceEyebrow">Price and terms</span></p>
-            <h3 id="price-title" data-i18n="priceValue">150 GEL <span>per month · 1 person</span></h3>
-            <p data-i18n="priceTerms">3 days a week - personal training</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="priceEyebrow">Training terms</span></p>
+            <h3 id="price-title" data-i18n="priceNote">First meeting / consultation - <span>free</span></h3>
           </div>
           <div class="price-details">
             <div><small data-i18n="priceScheduleLabel">SCHEDULE</small><strong data-i18n="priceSchedule">Monday - Saturday (closed Sunday), by appointment</strong></div>
@@ -123,7 +114,6 @@
           </div>
           <div class="price-action">
             <a class="button" href="#contact-form" data-i18n="submitRequest">Book your first session <span aria-hidden="true">↗</span></a>
-            <p data-i18n="priceNote">First meeting / consultation - free.</p>
           </div>
         </article>
       </section>
